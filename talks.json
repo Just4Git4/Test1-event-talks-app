@@ -1,0 +1,45 @@
+
+[
+  {
+    "title": "The Future of JavaScript",
+    "speakers": ["Jane Doe"],
+    "category": ["JavaScript", "Web Development"],
+    "description": "A deep dive into the next features of JavaScript and how they will shape the future of web development."
+  },
+  {
+    "title": "Building Scalable APIs with Node.js",
+    "speakers": ["John Smith"],
+    "category": ["Node.js", "API", "Backend"],
+    "description": "Learn how to design and build APIs that can handle millions of requests."
+  },
+  {
+    "title": "CSS Grid and Flexbox: A Love Story",
+    "speakers": ["Emily White"],
+    "category": ["CSS", "Frontend"],
+    "description": "Master the art of layout in CSS with Grid and Flexbox."
+  },
+  {
+    "title": "Lunch Break",
+    "speakers": [],
+    "category": ["Break"],
+    "description": "Time to refuel and network with other attendees."
+  },
+  {
+    "title": "Introduction to Machine Learning with Python",
+    "speakers": ["David Green", "Sarah Brown"],
+    "category": ["Machine Learning", "Python"],
+    "description": "A beginner-friendly introduction to the world of machine learning."
+  },
+  {
+    "title": "The Power of Serverless",
+    "speakers": ["Michael Black"],
+    "category": ["Serverless", "Cloud"],
+    "description": "Discover the benefits of serverless architecture and how to get started."
+  },
+  {
+    "title": "Web Accessibility: Building for Everyone",
+    "speakers": ["Chris Blue"],
+    "category": ["Accessibility", "Web Development"],
+    "description": "Learn how to make your websites usable by everyone, regardless of their abilities."
+  }
+]

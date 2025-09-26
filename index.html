@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Talks 2025</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #333;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    .search-container {
+      margin-bottom: 1rem;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .schedule-container {
+      display: grid;
+      grid-gap: 1rem;
+    }
+
+    .talk {
+      background-color: #fff;
+      padding: 1rem;
+      border-left: 5px solid #333;
+    }
+
+    .talk h2 {
+      margin-top: 0;
+    }
+
+    .talk .time {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .talk .speakers {
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    .talk .category {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .talk .category span {
+      background-color: #eee;
+      padding: 0.25rem 0.5rem;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tech Talks 2025</h1>
+    <p>A one-day event filled with technical talks.</p>
+  </header>
+
+  <main>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search by category...">
+    </div>
+    <div id="schedule" class="schedule-container"></div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const scheduleContainer = document.getElementById('schedule');
+      const searchInput = document.getElementById('searchInput');
+      const talks = [
+        {
+          "title": "The Future of JavaScript",
+          "speakers": ["Jane Doe"],
+          "category": ["JavaScript", "Web Development"],
+          "description": "A deep dive into the next features of JavaScript and how they will shape the future of web development."
+        },
+        {
+          "title": "Building Scalable APIs with Node.js",
+          "speakers": ["John Smith"],
+          "category": ["Node.js", "API", "Backend"],
+          "description": "Learn how to design and build APIs that can handle millions of requests."
+        },
+        {
+          "title": "CSS Grid and Flexbox: A Love Story",
+          "speakers": ["Emily White"],
+          "category": ["CSS", "Frontend"],
+          "description": "Master the art of layout in CSS with Grid and Flexbox."
+        },
+        {
+          "title": "Lunch Break",
+          "speakers": [],
+          "category": ["Break"],
+          "description": "Time to refuel and network with other attendees."
+        },
+        {
+          "title": "Introduction to Machine Learning with Python",
+          "speakers": ["David Green", "Sarah Brown"],
+          "category": ["Machine Learning", "Python"],
+          "description": "A beginner-friendly introduction to the world of machine learning."
+        },
+        {
+          "title": "The Power of Serverless",
+          "speakers": ["Michael Black"],
+          "category": ["Serverless", "Cloud"],
+          "description": "Discover the benefits of serverless architecture and how to get started."
+        },
+        {
+          "title": "Web Accessibility: Building for Everyone",
+          "speakers": ["Chris Blue"],
+          "category": ["Accessibility", "Web Development"],
+          "description": "Learn how to make your websites usable by everyone, regardless of their abilities."
+        }
+      ];
+
+      displayTalks(talks);
+
+      function displayTalks(talksToDisplay) {
+        scheduleContainer.innerHTML = '';
+        let currentTime = new Date('2025-09-26T10:00:00');
+
+        talksToDisplay.forEach(talk => {
+          const talkElement = document.createElement('div');
+          talkElement.classList.add('talk');
+
+          const time = `${currentTime.getHours().toString().padStart(2, '0')}:${currentTime.getMinutes().toString().padStart(2, '0')}`;
+          const talkTime = (talk.title === 'Lunch Break') ? 60 : 70;
+          const endTime = new Date(currentTime.getTime() + (talkTime - 10) * 60000);
+          const endTimeString = `${endTime.getHours().toString().padStart(2, '0')}:${endTime.getMinutes().toString().padStart(2, '0')}`;
+
+          talkElement.innerHTML = `
+            <div class="time">${time} - ${endTimeString}</div>
+            <h2>${talk.title}</h2>
+            <div class="speakers">${talk.speakers.join(', ')}</div>
+            <p>${talk.description}</p>
+            <div class="category">${talk.category.map(c => `<span>${c}</span>`).join('')}</div>
+          `;
+          scheduleContainer.appendChild(talkElement);
+
+          currentTime.setMinutes(currentTime.getMinutes() + talkTime);
+        });
+      }
+
+      searchInput.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const filteredTalks = talks.filter(talk => {
+          return talk.category.some(c => c.toLowerCase().includes(searchTerm));
+        });
+        displayTalks(filteredTalks);
+      });
+    });
+  </script>
+</body>
+</html>
